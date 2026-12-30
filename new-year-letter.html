@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A New Year letter for you</title>
+<meta name="claude:search" content="A cute New Year love page on dark red. A photo booth prints a three-photo strip, then an envelope opens to a love letter.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:56px 20px;overflow-x:hidden;color:#fbeee6;font:500 1.35rem/1.4 "Cormorant Garamond",Georgia,serif;text-align:center;-webkit-tap-highlight-color:transparent;
+background:radial-gradient(circle,#ffffff14 2px,transparent 3px) 0 0/22px 22px,radial-gradient(circle,transparent 9px,#ffffff0d 10px 11px,transparent 12px) 11px 11px/44px 44px,radial-gradient(ellipse at center,#6b0d1c,#35040c) fixed}
+body:before,body:after{content:"";position:fixed;left:0;right:0;height:38px;pointer-events:none;z-index:2;background:radial-gradient(circle at 50% 0,transparent 5px,#f6e7dc 6px 8px,transparent 9px 13px,#f6e7dc 14px 17px,transparent 18px 21px,#f6e7dc 22px 23px,transparent 24px) 0 0/40px 100%}
+body:before{top:env(safe-area-inset-top,0px)}
+body:after{bottom:env(safe-area-inset-bottom,0px);transform:scaleY(-1)}
+main{width:min(360px,100%)}
+section{animation:in .8s ease both}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.97)}}
+h1,.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.25}
+h1{font-size:2.8rem}
+.script{font-size:2.2rem}
+button{font:italic 500 1.35rem "Cormorant Garamond",Georgia,serif;cursor:pointer;border:1px solid #e8c9a0;border-radius:99px;min-height:48px;padding:6px 32px;margin:8px;background:#f8e9da;color:#4a0712;touch-action:manipulation;transition:left .25s,top .25s}
+button:focus-visible{outline:3px solid #ffd166;outline-offset:4px}
+[hidden]{display:none!important}
+.machine{background:linear-gradient(#2a050b,#160206);border:2px solid #e8c9a0;border-radius:120px 120px 16px 16px;padding:28px 18px 18px}
+.slot{height:12px;background:#000;border-radius:9px;margin-top:8px}
+.out{overflow:hidden;padding:0 36px 12px}
+.strip{background:#fffaf3;color:#4a0712;padding:12px 12px 4px;animation:print 3.5s steps(30) .5s both;box-shadow:0 8px 20px #0008}
+@keyframes print{from{transform:translateY(-105%)}}
+.ph{aspect-ratio:4/3;margin-bottom:10px;display:grid;place-items:center;font-size:3.2rem;background:#e9b7b9;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.heart{background:none;border:0;color:#ff7189;font-size:4rem;padding:0 16px;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.env{width:min(300px,100%);aspect-ratio:3/2;margin:20px auto;position:relative;background:#cfae80;border-radius:4px;box-shadow:inset 0 0 40px #6b441f99,0 14px 30px #000a;transform:rotate(-2deg);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(2deg) translateY(-8px)}}
+.env:before{content:"";position:absolute;inset:0;background:linear-gradient(#e4cb9f,#c29c6a);clip-path:polygon(0 0,100% 0,50% 62%)}
+.env:after{content:"♥";position:absolute;left:50%;top:60%;translate:-50% -50%;width:58px;height:58px;border-radius:47% 53% 50% 46%;background:radial-gradient(circle at 35% 30%,#b3202f,#640711);color:#e9a0a6;display:grid;place-items:center;box-shadow:0 3px 6px #0007}
+.paper{background:radial-gradient(#f8ecd2 55%,#dfc394);color:#43171a;border-radius:4px;padding:32px 24px;text-align:left;white-space:pre-line;box-shadow:0 14px 30px #000a}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section id="s0"><h1>I made you something</h1><button onclick="go(1)">Click me</button></section>
+
+  <section id="s1" hidden>
+    <div class="machine"><span class="script">Photo Booth</span><div class="slot"></div></div>
+    <div class="out"><div class="strip" id="strip">Happy New Year ♥</div></div>
+    <button class="heart" onclick="go(2)" aria-label="Continue">♥</button>
+  </section>
+
+  <section id="s2" hidden>
+    <h1>You’ve got a letter</h1>
+    <div class="env"></div>
+    <button onclick="go(3)">Open</button><button id="no" onpointerdown="no(event)" onclick="no(event)">No</button>
+    <p id="sad" aria-live="polite"></p>
+  </section>
+
+  <section id="s3" hidden><div class="paper" id="paper"></div><p class="script">Happy New Year, my love ♥</p></section>
+</main>
+<script>
+// ✏️ EDIT EVERYTHING HERE
+const photos = ['photo1.jpg','photo2.jpg','photo3.jpg'];
+const letter = `My love,
+
+Another year is here, and the best part of the last one was you.
+
+Thank you for the laughs, the hugs, and for being my safe place.
+
+In 2027 I want more silly moments, more late talks, and more of us.
+
+Happy New Year. I love you so much. ♥
+
+Yours,
+[your name]`;
+
+const $ = id => document.getElementById(id);
+function go(n){ for(let k=0;k<4;k++) $('s'+k).hidden = k!==n; scrollTo(0,0); }
+[...photos].reverse().forEach((src,k) => {
+  const d = document.createElement('div'); d.className = 'ph';
+  const img = new Image(); img.alt = 'Us';
+  img.onerror = () => d.textContent = ['🥰','🧸','💑'][k];
+  img.src = src; d.append(img); $('strip').prepend(d);
+});
+$('paper').textContent = letter;
+let tries = 0, last = 0;
+function no(e){
+  e.preventDefault();
+  if(Date.now() - last < 400) return;
+  last = Date.now();
+  const b = $('no'), w = document.documentElement.clientWidth;
+  b.style.position = 'fixed'; b.style.zIndex = 3; b.style.margin = 0;
+  // the section animation would trap a fixed button, so switch it off
+  $('s2').style.animation = 'none';
+  b.style.left = 16 + Math.random() * (w - b.offsetWidth - 32) + 'px';
+  b.style.top = 60 + Math.random() * (innerHeight - b.offsetHeight - 120) + 'px';
+  $('sad').textContent = ['😢','🥺','😭','💔'][tries++ % 4] + ' Try again';
+}
+</script>
+</body>
+</html>
